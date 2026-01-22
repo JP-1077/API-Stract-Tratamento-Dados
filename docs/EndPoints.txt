@@ -1,0 +1,119 @@
+consulta_todas_paginas
+consulta_plataformas
+consulta_contas
+consulta_campos
+consulta_insights
+======================================================================
+	ROTAS APIs - https://sidebar.stract.to//api/platforms
+======================================================================
+
+===========================================================
+/api/platforms - Informações das Plataforma e seus valores
+===========================================================
+{
+    "platforms": [
+        {
+            "text": "Facebook Ads",
+            "value": "meta_ads"
+        },
+        {
+            "text": "Google Analytics",
+            "value": "ga4"
+        },
+        {
+            "text": "TikTok",
+            "value": "tiktok_insights"
+        }
+    ]
+}
+
+===========================================================
+https://sidebar.stract.to/api/accounts?platform={{platform}} - 
+id, nome e token da meta_ads
+===========================================================
+
+{
+    "accounts": [
+        {
+            "id": "1",
+            "name": "Jorginho",
+            "token": "cf76cf576fc567fc56fc5c6f5cf67fc6"
+        },
+        {
+            "id": "2",
+            "name": "Ricardo Rocha",
+            "token": "c48f4c8fc48fc4f8c4f5c45fc484c8f4"
+        },
+        {
+            "id": "3",
+            "name": "Ronaldão",
+            "token": "cf4486c7f674c6c7f4c746cf989c8f4c"
+        },
+        {
+            "id": "4",
+            "name": "Mauro Silva",
+            "token": "cf3ffc87cfc87c76fcf3f289f87c6ffc"
+        },
+        {
+            "id": "5",
+            "name": "Branco",
+            "token": "cf4cf6567cf76fc56c5f643cf988c9cf"
+        }
+    ],
+    "pagination": {
+        "current": 1,
+        "total": 3
+    }
+}
+===========================================================
+https://sidebar.stract.to/api/fields?platform={{platform}} 
+meta_ads
+===========================================================
+{
+    "fields": [
+        {
+            "text": "Clicks",
+            "value": "clicks"
+        },
+        {
+            "text": "Impressions",
+            "value": "impressions"
+        },
+        {
+            "text": "Spend",
+            "value": "spend"
+        },
+        {
+            "text": "Cost Per Click",
+            "value": "cpc"
+        },
+        {
+            "text": "Clickthrough Rate",
+            "value": "ctr"
+        }
+    ],
+    "pagination": {
+        "current": 1,
+        "total": 2
+    }
+}
+===========================================================
+https://sidebar.stract.to/api/insights?platform={{platform}}&account={{account}}&token={{token}}&fields={{field1,field2,etc}}
+meta_ads
+===========================================================
+
+{
+    "insights": [
+        {
+            "clicks": 886,
+            "id": 1,
+            "impressions": 2777,
+            "spend": 6915.93
+        }
+    ]
+}
+
+
+
+
+<!DOCTYPE html> <html lang="pt-br"> <head> <meta charset="UTF-8"> <title>Resumo - {{ platform_name }}</title> <style> body { font-family: Arial, sans-serif; padding: 24px; } table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid #ddd; padding: 8px; } th { background-color: #f4f4f4; text-align: left; } tr:nth-child(even) { background-color: #fafafa; } </style> </head> <body> <h1>Resumo por Conta – {{ platform_name }}</h1> <table> <thead> <tr> <th>Platform</th> <th>Account Name</th> {% for field in fields %} <th>{{ field.text }}</th> {% endfor %} </tr> </thead> <tbody> {% for row in rows %} <tr> <td>{{ platform_name }}</td> <td>{{ row.account_name }}</td> {% for field in fields %} <td>{{ row.metrics.get(field.value, "") }}</td> {% endfor %} </tr> {% endfor %} </tbody> </table> </body> </html>

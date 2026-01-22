@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>API – Informações do Desenvolvedor</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #020617;
+      --surface: #020617;
+      --card: #020617;
+      --border: #1e293b;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --success: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #0f172a, #020617);
+      color: var(--text);
+    }
+
+    /* HEADER */
+    .app-header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(2, 6, 23, 0.85);
+      backdrop-filter: blur(8px);
+    }
+
+    .app-header__content {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .app-title {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .app-description {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .env-badge {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    /* MAIN */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 24px;
+      display: grid;
+      gap: 32px;
+    }
+
+    /* CARD */
+    .card {
+      background: linear-gradient(
+        180deg,
+        rgba(30, 41, 59, 0.15),
+        rgba(2, 6, 23, 0.8)
+      );
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .card__header {
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .card h2 {
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .card__content {
+      display: grid;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .value {
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .link {
+      color: var(--accent);
+      text-decoration: none;
+      width: fit-content;
+    }
+
+    .link:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    /* ENDPOINTS */
+    .endpoint-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+
+    .endpoint-list li {
+      display: grid;
+      grid-template-columns: auto auto 1fr;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .method {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .method.get {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--success);
+    }
+
+    code {
+      font-family: monospace;
+      background: rgba(148, 163, 184, 0.1);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .endpoint-desc {
+      color: var(--muted);
+    }
+
+    /* FOOTER */
+    .app-footer {
+      border-top: 1px solid var(--border);
+      margin-top: 64px;
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .stack {
+      margin-top: 6px;
+      opacity: 0.8;
+    }
+
+    /* RESPONSIVO */
+    @media (max-width: 600px) {
+      .endpoint-list li {
+        grid-template-columns: auto 1fr;
+        grid-template-rows: auto auto;
+      }
+
+      .endpoint-desc {
+        grid-column: 1 / -1;
+      }
+    }
+    .endpoint-group {
+    margin-top: 24px;
+    }
+
+    .endpoint-group h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="app-header__content">
+      <div>
+        <h1 class="app-title">API - Tratamento de Dados e Relatórios</h1>
+        <p class="app-description">
+          API REST para o processo seletivo da Stract 2026 - Desenvolvedor Python Junior
+        </p>
+      </div>
+      <span class="env-badge">Desenvolvedor Full-Stack: JP</span>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container">
+
+    <!-- PERFIL -->
+    <section class="card">
+      <header class="card__header">
+        <span class="badge">API - TRATAMENTO DE DADOS E RELATÓRIOS</span>
+        <h2>Informações do Desenvolvedor</h2>
+        <p class="subtitle">
+          Dados retornados pelo endpoint raiz
+        </p>
+      </header>
+
+      <div class="card__content">
+        <div class="row">
+          <span class="label">Nome</span>
+          <span class="value">{{ perfil.nome }}</span>
+        </div>
+
+        <div class="row">
+          <span class="label">E-mail</span>
+          <a class="value link" href="mailto:{{ perfil.email }}">
+            {{ perfil.email }}
+          </a>
+        </div>
+
+        <div class="row">
+          <span class="label">LinkedIn</span>
+          <a class="value link" href="{{ perfil.linkedin }}" target="_blank">
+            Perfil profissional
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENDPOINTS -->
+    <section class="card">
+      <header class="card__header">
+        <h2>Endpoints disponíveis</h2>
+        <p class="subtitle">
+          Visão geral das rotas expostas pela API
+        </p>
+      </header>
+
+  </header>
+
+  <div class="endpoint-group">
+    <h3>📌 Apresentação</h3>
+    <ul class="endpoint-list">
+      <li>
+        <span class="method get">GET</span>
+        <code>/</code>
+        <span class="endpoint-desc">
+          Página inicial com informações do desenvolvedor
+        </span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="endpoint-group">
+    <h3>📊 Relatórios por plataforma</h3>
+    <ul class="endpoint-list">
+      <li>
+        <span class="method get">GET</span>
+        <code>/&lt;platform&gt;</code>
+        <span class="endpoint-desc">
+          Relatório detalhado de anúncios por plataforma
+        </span>
+      </li>
+
+      <li>
+        <span class="method get">GET</span>
+        <code>/&lt;platform&gt;/resumo</code>
+        <span class="endpoint-desc">
+          Resumo agregado por conta da plataforma
+        </span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="endpoint-group">
+    <h3>🌐 Relatórios gerais</h3>
+    <ul class="endpoint-list">
+      <li>
+        <span class="method get">GET</span>
+        <code>/geral</code>
+        <span class="endpoint-desc">
+          Relatório consolidado de todas as plataformas
+        </span>
+      </li>
+
+      <li>
+        <span class="method get">GET</span>
+        <code>/geral/resumo</code>
+        <span class="endpoint-desc">
+          Resumo agregado por plataforma
+        </span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="app-footer">
+    <p>© {{ ano }} — Desenvolvido por {{ perfil.nome }}</p>
+    <p class="stack">Flask · Python · REST API</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Resumo Geral</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #020617;
+      --card: #020617;
+      --border: #1e293b;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #0f172a, #020617);
+      color: var(--text);
+      padding: 32px;
+    }
+
+    /* HEADER */
+    .page-header {
+      max-width: 1200px;
+      margin: 0 auto 32px;
+    }
+
+    .page-header h1 {
+      font-size: 26px;
+      margin-bottom: 6px;
+    }
+
+    .page-header p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* CARD */
+    .card {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: linear-gradient(
+        180deg,
+        rgba(30, 41, 59, 0.15),
+        rgba(2, 6, 23, 0.9)
+      );
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+      overflow-x: auto;
+    }
+
+    /* TABLE */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 900px;
+    }
+
+    thead {
+      background: rgba(148, 163, 184, 0.08);
+    }
+
+    th {
+      text-align: left;
+      padding: 14px 12px;
+      color: var(--muted);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody tr:hover {
+      background: rgba(148, 163, 184, 0.05);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* RESPONSIVO */
+    @media (max-width: 768px) {
+      body {
+        padding: 16px;
+      }
+
+      .page-header h1 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="page-header">
+    <h1>Resumo Geral por Plataforma</h1>
+    <p>Visão consolidada de todas as plataformas</p>
+  </header>
+
+  <!-- TABLE CARD -->
+  <section class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>Plataforma</th>
+          {% for field_value, field_text in fields.items() %}
+            <th>{{ field_text }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for row in rows %}
+          <tr>
+            <td>{{ row.platform }}</td>
+            {% for field_value in fields.keys() %}
+              <td>{{ row.metrics.get(field_value, "") }}</td>
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+</body>
+</html>
